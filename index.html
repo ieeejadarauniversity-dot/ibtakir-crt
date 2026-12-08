@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شهادات IEEE جدارا</title>
+<meta name="description" content="مولّد شهادات فرع IEEE الطلابي في جامعة جدارا: اختر القالب، الصق الأسماء، وحمّل الشهادات جاهزة للطباعة.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300629B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EIJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap band-in">
+    <a class="plate" href="./" aria-label="IEEE Jadara University Student Branch">
+      <img src="img/logo-ieee-jadara.png" alt="IEEE Jadara University Student Branch" width="450" height="125">
+    </a>
+    <span class="tag">شهادات الورش والمسابقات</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>حمّل شهاداتك جاهزة للطباعة</h1>
+    <p>اختر القالب، الصق الأسماء من Excel، وحمّل ملف PDF واحد فيه كل الشهادات. كل شي بيصير على جهازك، والأسماء ما بتنبعت لأي مكان.</p>
+  </div>
+
+  <div class="layout">
+    <div class="controls">
+
+      <section class="card" aria-labelledby="h-tpl">
+        <h2 id="h-tpl"><span class="n">1</span>اختر القالب</h2>
+        <div id="tplList" class="tpls" role="radiogroup" aria-labelledby="h-tpl"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-names">
+        <h2 id="h-names"><span class="n">2</span>الصق الأسماء</h2>
+        <label for="names" class="lbl">سطر لكل شهادة <span class="hint" id="namesHint"></span></label>
+        <textarea id="names" rows="8" spellcheck="false" autocomplete="off" placeholder=""></textarea>
+
+        <div id="trackBox" class="field" hidden>
+          <label for="defTrack" class="lbl">المسار <span class="hint">بينطبق على الأسماء اللي ما إلها مسار بالقائمة</span></label>
+          <select id="defTrack"></select>
+        </div>
+
+        <div class="row">
+          <label class="btn sm filebtn">
+            <svg class="i" aria-hidden="true"><use href="#i-up"/></svg>رفع ملف CSV
+            <input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv,text/plain">
+          </label>
+          <button type="button" class="btn sm" id="btnDemo">جرّب بأسماء تجريبية</button>
+          <button type="button" class="btn sm ghost" id="btnClear">مسح</button>
+        </div>
+
+        <div id="rowsBox" hidden>
+          <div class="sumline" id="sumLine" role="status" aria-live="polite"></div>
+          <div class="rows" id="rows" role="listbox" aria-label="قائمة الشهادات، اضغط على صف لمعاينته"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-dl">
+        <h2 id="h-dl"><span class="n">3</span>حمّل</h2>
+        <div class="dl">
+          <button type="button" class="btn primary lg" id="btnPdf" disabled>
+            <svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>PDF للطباعة</span>
+          </button>
+          <button type="button" class="btn lg" id="btnPng" disabled>
+            <svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>صور PNG</span>
+          </button>
+        </div>
+        <p class="hint" id="dlHint">ملف الـ PDF خلفيته فيكتور وجاهز للطباعة. صور الـ PNG للمشاركة على الشاشة.</p>
+        <div class="field">
+          <label for="pngQ" class="lbl">حجم صور الـ PNG</label>
+          <select id="pngQ">
+            <option value="screen">عادي: 1800 بكسل، مناسب للشاشة والواتساب</option>
+            <option value="high">كبير: 300 dpi، الصورة حوالي 13 ميغا</option>
+          </select>
+        </div>
+        <div id="prog" class="prog" hidden>
+          <div class="bar"><i id="progBar"></i></div>
+          <div class="progrow"><span id="progTxt"></span><button type="button" class="btn sm" id="btnCancel">إلغاء</button></div>
+        </div>
+        <div id="result" class="banner" role="status" aria-live="polite" hidden></div>
+      </section>
+    </div>
+
+    <aside class="preview" aria-label="معاينة الشهادة">
+      <div class="card">
+        <div class="phead"><strong id="pTitle">المعاينة</strong><span class="hint" id="pWho"></span></div>
+        <div class="pwrap">
+          <canvas id="preview" width="1400" height="998" aria-label="معاينة الشهادة"></canvas>
+          <div id="pLoad" class="pload">جارٍ تحميل القالب…</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <span>IEEE Jadara University Student Branch</span>
+  <span>ابتكر جدارا</span>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fflate.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

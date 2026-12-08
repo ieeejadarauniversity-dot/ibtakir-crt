@@ -1,0 +1,25 @@
+{
+  "id": "robocraft-appreciation",
+  "title": "RoboCraft 2.0.0 — شهادة تقدير",
+  "nameLabel": "الاسم",
+  "page": {
+    "widthMm": 303,
+    "heightMm": 216,
+    "bleedMm": 3
+  },
+  "fields": [
+    {
+      "key": "name",
+      "x": 151.5,
+      "baselineY": 127.2,
+      "maxWidth": 165,
+      "font": "Lalezar-400",
+      "color": "#141A33",
+      "size": {
+        "max": 37,
+        "min": 22
+      },
+      "align": "center"
+    }
+  ]
+}

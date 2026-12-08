@@ -1,0 +1,46 @@
+{
+  "id": "robocraft-participation",
+  "title": "RoboCraft 2.0.0 — شهادة مشاركة",
+  "nameLabel": "اسم الفريق",
+  "page": {
+    "widthMm": 303,
+    "heightMm": 216,
+    "bleedMm": 3
+  },
+  "tracks": [
+    "الصيدلة والدواء",
+    "الاقتصاد الأخضر والطاقة",
+    "المالية والتمويل الأصغر",
+    "المشاريع الصغيرة والمتوسطة",
+    "الطوارئ وإدارة الأزمات"
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "x": 151.5,
+      "baselineY": 127.2,
+      "maxWidth": 165,
+      "font": "Lalezar-400",
+      "color": "#141A33",
+      "size": {
+        "max": 37,
+        "min": 22
+      },
+      "align": "center"
+    },
+    {
+      "key": "sentence",
+      "template": "تقديراً لمشاركته في مسابقة RoboCraft 2.0.0 لوكلاء الذكاء الاصطناعي والأتمتة — مسار {track}",
+      "x": 151.5,
+      "baselineY": 146.6,
+      "maxWidth": 210,
+      "font": "Cairo-700",
+      "color": "#141A33",
+      "size": {
+        "max": 13.1,
+        "min": 11
+      },
+      "align": "center"
+    }
+  ]
+}
